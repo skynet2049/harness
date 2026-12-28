@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 学习维基 · 人工智能知识库</title>
+<style>
+  :root{
+    --bg:#f7f8fb; --panel:#ffffff; --border:#e6e8ef; --text:#1c2333; --muted:#6b7280;
+    --accent:#4f46e5; --accent-soft:#eef2ff; --accent-2:#7c3aed; --code-bg:#f3f4f8;
+    --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+    --sidebar-w:260px; --toc-w:220px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1117; --panel:#161a24; --border:#262b38; --text:#e5e9f0; --muted:#9aa3b2;
+    --accent:#818cf8; --accent-soft:#1e2233; --accent-2:#a78bfa; --code-bg:#1c2030;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;height:60px;padding:0 20px;
+    background:var(--panel);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--text);cursor:pointer}
+  .logo:hover{text-decoration:none}
+  .logo .mark{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:16px;font-weight:900}
+  .logo .sub{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;margin-top:-2px}
+  .search-wrap{flex:1;max-width:560px;margin:0 auto;position:relative}
+  .search-wrap input{width:100%;padding:9px 14px 9px 38px;border-radius:10px;border:1px solid var(--border);
+    background:var(--bg);color:var(--text);font-size:14px;outline:none;transition:.15s}
+  .search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search-wrap .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+  .search-drop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--border);
+    border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);max-height:420px;overflow:auto;display:none}
+  .search-drop.open{display:block}
+  .search-item{padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer}
+  .search-item:last-child{border-bottom:none}
+  .search-item:hover{background:var(--accent-soft)}
+  .search-item .t{font-weight:600;font-size:14px}
+  .search-item .c{font-size:12px;color:var(--muted)}
+  .theme-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg);
+    color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center}
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:var(--sidebar-w) 1fr var(--toc-w);max-width:1400px;margin:0 auto;min-height:calc(100vh - 60px)}
+  /* Sidebar */
+  aside{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:20px 14px;border-right:1px solid var(--border);background:var(--panel)}
+  .nav-title{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;padding:12px 8px 6px}
+  .nav-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--text);font-size:14px;cursor:pointer;border:none;background:none;width:100%;text-align:left}
+  .nav-link:hover{background:var(--accent-soft);text-decoration:none;color:var(--accent)}
+  .nav-link.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .nav-link .dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex:none}
+  .nav-link.active .dot{background:var(--accent)}
+  .nav-cat{font-size:12px;font-weight:700;color:var(--muted);padding:12px 10px 4px;letter-spacing:.5px}
+
+  /* Main */
+  main{padding:32px 40px 80px;min-width:0}
+  .home h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.5px}
+  .home .tagline{color:var(--muted);font-size:16px;margin-bottom:28px}
+  .stat-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 20px;min-width:150px;box-shadow:var(--shadow)}
+  .stat .n{font-size:26px;font-weight:800;color:var(--accent)}
+  .stat .l{font-size:12px;color:var(--muted)}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .cat-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+  .cat-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 24px rgba(79,70,229,.12)}
+  .cat-card .ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+  .cat-card h3{margin:0 0 4px;font-size:17px}
+  .cat-card p{margin:0;font-size:13px;color:var(--muted)}
+  .art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+  .art-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:8px}
+  .art-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 24px rgba(79,70,229,.12)}
+  .art-card .badge{align-self:flex-start;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:20px}
+  .art-card h3{margin:0;font-size:17px}
+  .art-card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+  .art-card .meta{font-size:12px;color:var(--muted)}
+
+  /* Article */
+  .article .crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .article h1{font-size:30px;margin:0 0 8px;letter-spacing:-.4px;line-height:1.3}
+  .article .lead{font-size:16.5px;color:var(--muted);margin-bottom:20px}
+  .article .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .article .tag{font-size:12px;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:20px;font-weight:600}
+  .article h2{font-size:22px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);scroll-margin-top:76px}
+  .article h3{font-size:17.5px;margin:24px 0 8px;scroll-margin-top:76px}
+  .article p{margin:10px 0}
+  .article ul,.article ol{margin:10px 0;padding-left:24px}
+  .article li{margin:5px 0}
+  .article code{background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:13px;font-family:Consolas,Menlo,monospace}
+  .article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.6}
+  .article pre code{background:none;padding:0}
+  .article blockquote{margin:14px 0;padding:12px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--text)}
+  .article blockquote p{margin:0}
+  .article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  .article th,.article td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+  .article th{background:var(--accent-soft);font-weight:700}
+  .article tr:nth-child(even) td{background:var(--bg)}
+  .kbox{display:flex;gap:12px;background:var(--accent-soft);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .kbox .ki{font-size:20px}
+  .kbox b{color:var(--accent)}
+  .next-prev{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:22px;border-top:1px solid var(--border)}
+  .np{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 16px;cursor:pointer;transition:.15s}
+  .np:hover{border-color:var(--accent)}
+  .np .dir{font-size:12px;color:var(--muted)}
+  .np .tt{font-weight:700;color:var(--accent);font-size:15px}
+  .np.right{text-align:right}
+
+  /* TOC */
+  .toc{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:24px 18px;font-size:13px}
+  .toc .toc-title{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:11px;margin-bottom:10px}
+  .toc a{display:block;color:var(--muted);padding:4px 0 4px 12px;border-left:2px solid var(--border);line-height:1.5}
+  .toc a:hover{color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+  .toc a.h2{font-weight:600;color:var(--text)}
+  .toc a.h3{padding-left:26px;font-size:12.5px}
+
+  .empty{padding:60px 20px;text-align:center;color:var(--muted)}
+
+  footer{border-top:1px solid var(--border);padding:26px;text-align:center;font-size:13px;color:var(--muted);background:var(--panel)}
+
+  .menu-toggle{display:none}
+  @media(max-width:1100px){.layout{grid-template-columns:var(--sidebar-w) 1fr}.toc{display:none}}
+  @media(max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{display:none;position:fixed;left:0;top:60px;bottom:0;width:280px;z-index:60;box-shadow:12px 0 30px rgba(0,0,0,.15)}
+    aside.open{display:block}
+    .menu-toggle{display:flex;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);align-items:center;justify-content:center;font-size:16px}
+    main{padding:24px 20px 70px}
+    .search-wrap input{padding-left:36px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="menu-toggle" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
+  <div class="logo" onclick="go('#/')">
+    <div class="mark">AI</div>
+    <div><div>AI 学习维基</div><div class="sub">WIKI</div></div>
+  </div>
+  <div class="search-wrap">
+    <span class="icon">🔍</span>
+    <input id="searchInput" type="text" placeholder="搜索文章、关键词…（如：Transformer / 梯度 / 提示词）" oninput="onSearch(this.value)" onfocus="onSearch(this.value)">
+    <div class="search-drop" id="searchDrop"></div>
+  </div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切换主题">🌙</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="content"></main>
+  <div class="toc" id="toc"></div>
+</div>
+
+<footer>
+  AI 学习维基 · 内容为学习用途整理，欢迎收藏与分享
+</footer>
+
+<script>
+/* ============================================================
+   AI 学习维基 —— 知识库数据
+   ============================================================ */
+const CATEGORIES = [
+  { id:"basic",    name:"基础概念", icon:"🧭", desc:"什么是 AI、数学基础与学习路线" },
+  { id:"ml",       name:"机器学习", icon:"📈", desc:"监督/无监督学习与经典算法" },
+  { id:"dl",       name:"深度学习", icon:"🧠", desc:"神经网络、视觉与自然语言处理" },
+  { id:"llm",      name:"大模型与提示工程", icon:"💬", desc:"Transformer、LLM 与 Prompt 实践" },
+  { id:"tool",     name:"工具与框架", icon:"🛠️", desc:"PyTorch、框架选型与实战" },
+  { id:"other",    name:"伦理与扩展", icon:"⚖️", desc:"AI 伦理安全、术语与前沿" },
+];
+
+const ARTICLES = [
+/* ---------------- 基础概念 ---------------- */
+{
+  id:"ai-intro", cat:"basic", icon:"🤖", title:"什么是人工智能",
+  summary:"人工智能（AI）的定义、发展简史、主要分支，以及它为什么在当下爆发。",
+  tags:["AI 定义","图灵测试","强 AI","弱 AI"],
+  content:`
+<p class="lead">人工智能（Artificial Intelligence, AI）是让机器具备像人类一样「感知、理解、推理、决策、创造」能力的科学与工程。它既是计算机科学的分支，也是今天驱动产业变革的核心引擎。</p>
+<h2 id="definition">一、什么是人工智能</h2>
+<p>「人工智能」一词由约翰·麦卡锡（John McCarthy）在 1956 年的达特茅斯会议上正式提出。简单来说，AI 研究的是如何用计算机程序模拟智能行为。根据能力层次，通常分为三类：</p>
+<ul>
+  <li><b>弱 AI（Narrow AI）</b>：只在特定任务上超越人类，如人脸识别、下围棋、翻译。今天绝大多数量产 AI 都属于此类。</li>
+  <li><b>强 AI（General AI / AGI）</b>：具备像人一样跨领域的通用学习与推理能力，目前尚未实现。</li>
+  <li><b>超级 AI（Super AI）</b>：在所有领域全面超越人类，属于理论概念。</li>
+</ul>
+<div class="kbox"><div class="ki">💡</div><div><b>关键区分：</b>我们常说的「AI 爆发」其实更多是 <b>机器学习</b> 尤其是 <b>深度学习</b> 的胜利——不是靠人工写规则，而是让机器从数据中自己学规律。</div></div>
+
+<h2 id="history">二、AI 发展简史</h2>
+<table>
+  <tr><th>时期</th><th>里程碑</th></tr>
+  <tr><td>1950s</td><td>图灵提出「图灵测试」；达特茅斯会议命名 AI；感知机诞生</td></tr>
+  <tr><td>1960s–70s</td><td>符号主义、专家系统兴起；受限于算力与数据，进入第一次「AI 寒冬」</td></tr>
+  <tr><td>1980s</td><td>反向传播（Backprop）复兴神经网络；专家系统商业化后遇冷</td></tr>
+  <tr><td>1997</td><td>深蓝（Deep Blue）击败国际象棋世界冠军卡斯帕罗夫</td></tr>
+  <tr><td>2012</td><td>AlexNet 在 ImageNet 夺冠，深度学习正式引爆</td></tr>
+  <tr><td>2016</td><td>AlphaGo 击败李世石，深度强化学习走向大众</td></tr>
+  <tr><td>2017</td><td>Transformer 论文发表，奠定大模型架构基础</td></tr>
+  <tr><td>2022–</td><td>ChatGPT 等生成式大模型爆发，AI 进入大众时代</td></tr>
+</table>
+
+<h2 id="branches">三、AI 的主要分支</h2>
+<ul>
+  <li><b>机器学习（ML）</b>：从数据中自动学习规律的核心范式。</li>
+  <li><b>深度学习（DL）</b>：使用多层神经网络进行表示学习，是当前主流。</li>
+  <li><b>自然语言处理（NLP）</b>：让机器理解与生成语言。</li>
+  <li><b>计算机视觉（CV）</b>：让机器「看懂」图像与视频。</li>
+  <li><b>强化学习（RL）</b>：智能体通过与环境交互试错来学习策略。</li>
+  <li><b>知识表示与推理</b>：符号主义传统，用于专家系统、知识图谱。</li>
+</ul>
+
+<h2 id="why-now">四、为什么是现在爆发</h2>
+<p>AI 的爆发由三大要素同时成熟所驱动：</p>
+<ol>
+  <li><b>数据</b>：互联网与传感器产生了海量标注/未标注数据。</li>
+  <li><b>算力</b>：GPU 等并行硬件使矩阵运算速度提升数个数量级。</li>
+  <li><b>算法</b>：深度学习架构（CNN、RNN、Transformer）不断突破。</li>
+</ol>
+<blockquote><p>一句话总结：AI = 数据 × 算力 × 算法，三者缺一不可。</p></blockquote>
+
+<h2 id="use">五、典型应用</h2>
+<p>语音助手、智能推荐、自动驾驶、医学影像诊断、人脸支付、机器翻译、AI 绘画、对话机器人……AI 已经渗透到几乎所有行业。理解它的基础范式，是学好 AI 的第一步。</p>
+`
+},
+{
+  id:"math-basics", cat:"basic", icon:"📐", title:"AI 数学基础",
+  summary:"学习机器学习必备的数学：线性代数、微积分、概率统计与信息论，以及学习顺序建议。",
+  tags:["线性代数","微积分","概率","梯度"],
+  content:`
+<p class="lead">机器学习本质上是「用数学优化一个目标函数」。四大数学支柱——线性代数、微积分、概率统计、信息论——构成了理解 AI 的语言。</p>
+
+<h2 id="la">一、线性代数：AI 的骨架</h2>
+<p>数据在计算机里以向量、矩阵、张量存在。神经网络的前向传播就是一连串矩阵乘法：<code>y = W·x + b</code>。</p>
+<ul>
+  <li><b>向量</b>：表示样本特征，如一张 28×28 的图像拉平成 784 维向量。</li>
+  <li><b>矩阵</b>：表示权重与线性变换，如全连接层的参数。</li>
+  <li><b>点积 / 内积</b>：衡量两个向量的相似度，是注意力机制的基础。</li>
+  <li><b>特征值 / 特征向量</b>：理解变换的性质，用于降维（如 PCA）。</li>
+  <li><b>矩阵乘法</b>：深度学习的大部分计算开销都花在矩阵乘法上，因此 GPU 特别擅长。</li>
+</ul>
+
+<h2 id="calc">二、微积分：优化与梯度</h2>
+<p>训练模型 = 最小化损失函数。微积分提供的工具是<b>梯度</b>——指向函数上升最快的方向，取反即为下降方向。</p>
+<ul>
+  <li><b>导数</b>：函数在某点的变化率。</li>
+  <li><b>偏导数</b>：多变量函数沿单个方向的斜率。</li>
+  <li><b>梯度（Gradient）</b>：由所有偏导数组成的向量。</li>
+  <li><b>链式法则</b>：神经网络反向传播（Backpropagation）的数学根基。</li>
+  <li><b>梯度下降</b>：<code>θ ← θ − α·∇L(θ)</code>，迭代地让损失下降。</li>
+</ul>
+<div class="kbox"><div class="ki">💡</div><div>理解<b>链式法则</b>就能理解反向传播：误差从输出层逐层「传」回输入层，每个参数收到一个梯度，据此更新。</div></div>
+
+<h2 id="prob">三、概率统计：不确定性建模</h2>
+<p>数据天生带有噪声。概率论让我们能建模不确定性，统计让我们能从样本推断总体。</p>
+<ul>
+  <li><b>概率分布</b>：正态分布、伯努利分布、多项分布等。</li>
+  <li><b>条件概率与贝叶斯公式</b>：<code>P(A|B) = P(B|A)P(A)/P(B)</code>，是朴素贝叶斯、贝叶斯推断的基础。</li>
+  <li><b>期望与方差</b>：刻画均值与波动，评估模型偏差与方差。</li>
+  <li><b>最大似然估计（MLE）</b>：找到让观测数据最可能出现的参数，交叉熵损失的来源。</li>
+  <li><b>大数定律与中心极限定理</b>：支撑抽样与泛化理论。</li>
+</ul>
+
+<h2 id="info">四、信息论：度量信息</h2>
+<ul>
+  <li><b>熵 H(X)</b>：随机变量的平均不确定性。</li>
+  <li><b>交叉熵</b>：分类任务常用的损失函数，衡量两个分布的差异。</li>
+  <li><b>KL 散度</b>：分布之间差异的非对称度量，用于变分推断等。</li>
+</ul>
+
+<h2 id="order">五、学习顺序建议</h2>
+<p>不必先学完所有数学再碰 AI。推荐顺序：<b>线性代数 → 微积分（偏导/梯度）→ 概率基础 → 边学模型边补数学</b>。用「够用就好」的心态，遇到不懂的再回查，效率最高。</p>
+`
+},
+{
+  id:"ai-roadmap", cat:"basic", icon:"🗺️", title:"AI 学习路线图",
+  summary:"从零到一的学习路径：Python、数学、机器学习、深度学习、大模型，每阶段的目标与资源。",
+  tags:["路线图","Python","入门","进阶"],
+  content:`
+<p class="lead">AI 学习最大的坑是「什么都想学却不知从哪开始」。这条路线按依赖关系排好序，每阶段都有明确产出，照着走即可少走弯路。</p>
+
+<h2 id="stage1">第一阶段：编程与工具（1–2 个月）</h2>
+<ul>
+  <li><b>Python</b>：语法、列表/字典、函数、类、列表推导式、装饰器。AI 生态几乎全是 Python。</li>
+  <li><b>NumPy</b>：数组运算，这是 AI 的数学底座。</li>
+  <li><b>Pandas</b>：数据清洗与分析。</li>
+  <li><b>Matplotlib</b>：数据可视化，直观理解分布与损失曲线。</li>
+  <li>产出：能用 Pandas 做一份数据探索分析（EDA）。</li>
+</ul>
+
+<h2 id="stage2">第二阶段：数学基础（1–2 个月）</h2>
+<p>围绕「梯度」主线学习：<b>线性代数</b>（向量、矩阵、点积）、<b>微积分</b>（导数、偏导、链式法则）、<b>概率</b>（分布、贝叶斯、期望方差）。不用追求证明全懂，先求「会用、能理解公式含义」。</p>
+
+<h2 id="stage3">第三阶段：机器学习（2 个月）</h2>
+<ul>
+  <li><b>监督学习</b>：线性回归、逻辑回归、决策树、随机森林、SVM、KNN。</li>
+  <li><b>无监督学习</b>：K-Means 聚类、PCA 降维。</li>
+  <li><b>评估</b>：准确率、精确率/召回率、F1、混淆矩阵、交叉验证、过拟合与正则化。</li>
+  <li>产出：用 scikit-learn 完成一个 Kaggle 入门比赛（如 Titanic）。</li>
+</ul>
+
+<h2 id="stage4">第四阶段：深度学习（2–3 个月）</h2>
+<ul>
+  <li><b>神经网络原理</b>：前向传播、反向传播、激活函数、损失函数。</li>
+  <li><b>训练技巧</b>：学习率、Batch、正则化、Dropout、BatchNorm、优化器（SGD/Adam）。</li>
+  <li><b>框架</b>：PyTorch 为主，理解 Tensor 与自动求导。</li>
+  <li><b>专项</b>：CNN（图像）、RNN/LSTM（序列）、注意力机制。</li>
+  <li>产出：用 PyTorch 训练一个图像分类或文本分类模型。</li>
+</ul>
+
+<h2 id="stage5">第五阶段：大模型与实战（持续）</h2>
+<ul>
+  <li><b>Transformer</b>：注意力机制、编码器/解码器、位置编码。</li>
+  <li><b>预训练与微调</b>：BERT、GPT、LoRA、RLHF 等概念。</li>
+  <li><b>提示工程</b>：与 LLM 高效对话的方法论。</li>
+  <li><b>RAG</b>：检索增强生成，构建私域知识问答。</li>
+  <li>产出：基于开源模型（如 Qwen、Llama）搭建一个自己的应用。</li>
+</ul>
+
+<div class="kbox"><div class="ki">🎯</div><div><b>心态建议：</b>AI 领域更新极快，但底层（数学 + 机器学习 + 深度学习基础）十年不变。把基础打牢，新模型只是「新组合」。</div></div>
+`
+},
+
+/* ---------------- 机器学习 ---------------- */
+{
+  id:"ml-basics", cat:"ml", icon:"📈", title:"机器学习基础",
+  summary:"监督学习、无监督学习、强化学习三大范式，以及训练/验证/测试集与过拟合问题。",
+  tags:["监督学习","无监督","泛化","过拟合"],
+  content:`
+<p class="lead">机器学习是 AI 的核心范式：不显式编写规则，而是让算法从数据中自动发现模式，并据此对新数据做出预测。</p>
+
+<h2 id="paradigm">一、三大学习范式</h2>
+<table>
+  <tr><th>范式</th><th>数据形式</th><th>目标</th><th>典型任务</th></tr>
+  <tr><td>监督学习</td><td>特征 + 标签 (x, y)</td><td>学习 x→y 的映射</td><td>分类、回归</td></tr>
+  <tr><td>无监督学习</td><td>只有特征 x</td><td>发现数据内在结构</td><td>聚类、降维</td></tr>
+  <tr><td>强化学习</td><td>状态、动作、奖励</td><td>学策略最大化累计奖励</td><td>游戏、机器人控制</td></tr>
+</table>
+<ul>
+  <li><b>分类</b>：输出离散类别，如垃圾邮件判断、疾病诊断。</li>
+  <li><b>回归</b>：输出连续数值，如房价预测、温度预测。</li>
+  <li><b>聚类</b>：把相似样本分成组，如用户分群、新闻聚类。</li>
+  <li><b>降维</b>：压缩特征维数同时保留主要信息，如 PCA。</li>
+</ul>
+
+<h2 id="split">二、数据集划分：泛化的关键</h2>
+<p>训练一个能「应对没见过的数据」的模型（泛化），必须把数据分为：</p>
+<ul>
+  <li><b>训练集</b>：用于学习参数。</li>
+  <li><b>验证集</b>：用于调超参数、选模型、早停。</li>
+  <li><b>测试集</b>：最后评估真实性能，绝不在训练中碰它。</li>
+</ul>
+<p>常见的划分比例为 70/15/15 或 80/10/10。<b>交叉验证（Cross-Validation）</b> 在数据较少时更稳健：把训练集切成 k 份轮流做验证。</p>
+
+<h2 id="fit">三、欠拟合与过拟合</h2>
+<ul>
+  <li><b>欠拟合（Underfitting）</b>：模型太简单，训练和测试误差都高。→ 增加模型复杂度、更多特征。</li>
+  <li><b>过拟合（Overfitting）</b>：模型死记训练数据，训练误差低但测试误差高。→ 正则化、Dropout、早停、更多数据、数据增强。</li>
+</ul>
+<div class="kbox"><div class="ki">⚠️</div><div>过拟合是机器学习最核心的敌人。判断标准：<b>训练误差远低于验证误差</b>，且差距随训练增大。</div></div>
+
+<h2 id="metrics">四、评估指标</h2>
+<p>二分类最常用：</p>
+<ul>
+  <li><b>准确率</b> = (TP+TN)/总数，类别不平衡时易失真。</li>
+  <li><b>精确率（Precision）</b> = TP/(TP+FP)：预测为正里有多少是真的。</li>
+  <li><b>召回率（Recall）</b> = TP/(TP+FN)：真正的正类被找出多少。</li>
+  <li><b>F1</b> = 2·P·R/(P+R)：精确率与召回率的调和平均。</li>
+  <li><b>ROC-AUC</b>：衡量区分能力，不受阈值影响。</li>
+</ul>
+<p>回归任务常用 <b>MSE（均方误差）</b>、<b>MAE（平均绝对误差）</b>、<b>R²</b>。</p>
+
+<h2 id="flow">五、标准工作流程</h2>
+<ol>
+  <li>明确任务与评估指标</li>
+  <li>收集并清洗数据，做 EDA</li>
+  <li>特征工程（缩放、编码、构造）</li>
+  <li>划分训练/验证/测试集</li>
+  <li>选择基线模型 → 训练 → 调参迭代</li>
+  <li>用测试集做最终评估并部署</li>
+</ol>
+`
+},
+{
+  id:"ml-models", cat:"ml", icon:"🌳", title:"经典机器学习算法",
+  summary:"线性回归、逻辑回归、决策树、随机森林、SVM、K-Means 等经典算法的核心思想与适用场景。",
+  tags:["线性回归","决策树","SVM","聚类"],
+  content:`
+<p class="lead">这些「经典算法」是机器学习的基石。它们结构简单、可解释性强，很多场景下依然比复杂模型更实用、更可靠。</p>
+
+<h2 id="linreg">一、线性回归</h2>
+<p>用一条（超）直线拟合数据：<code>y = w·x + b</code>。通过最小化均方误差（MSE）求最优 w、b，可用最小二乘或梯度下降。</p>
+<ul>
+  <li><b>适用</b>：连续值预测、理解特征与目标的关系。</li>
+  <li><b>扩展</b>：多项式回归、岭回归（L2）、Lasso（L1）。</li>
+</ul>
+
+<h2 id="logreg">二、逻辑回归</h2>
+<p>名字虽带「回归」实为分类器。用 Sigmoid 把线性输出压到 (0,1) 作为概率：<code>P = 1/(1+e^-(w·x+b))</code>。损失用交叉熵。</p>
+<ul>
+  <li><b>适用</b>：二分类，输出可解释为概率；多分类用 Softmax。</li>
+  <li><b>优点</b>：简单、快速、可解释、不易过拟合。</li>
+</ul>
+
+<h2 id="tree">三、决策树</h2>
+<p>通过一系列「如果-那么」规则递归划分数据。构建时用<b>信息增益</b>（ID3/C4.5）或<b>基尼不纯度</b>（CART）选择最优划分特征。</p>
+<ul>
+  <li><b>优点</b>：可解释性强（可画成树）、无需特征缩放、处理非线性。</li>
+  <li><b>缺点</b>：容易过拟合，需剪枝或限制深度。</li>
+</ul>
+
+<h2 id="ensemble">四、随机森林与梯度提升</h2>
+<p><b>随机森林</b>：训练多棵决策树（每棵用随机子样本+随机特征），结果取平均/投票。通过<b>Bagging</b> 降低方差，抗过拟合能力强。</p>
+<p><b>梯度提升（GBDT / XGBoost / LightGBM）</b>：串行地训练树，每棵拟合前面树的残差（负梯度）。XGBoost、LightGBM 在表格类数据上长期霸榜，是 Kaggle 王牌。</p>
+
+<h2 id="svm">五、支持向量机（SVM）</h2>
+<p>寻找一个「间隔最大」的超平面把两类分开，边界上最近的点称为<b>支持向量</b>。通过<b>核函数</b>（如 RBF）把数据映射到高维实现非线性分类。</p>
+<ul>
+  <li><b>适用</b>：中小规模、高维、文本分类等。</li>
+  <li><b>注意</b>：对特征缩放敏感，需标准化。</li>
+</ul>
+
+<h2 id="kmeans">六、K-Means 聚类</h2>
+<p>把样本分成 k 簇：随机初始化中心 → 分配最近中心 → 更新中心为簇均值，循环直至收敛。</p>
+<ul>
+  <li><b>选 k</b>：肘部法则（Elbow）或轮廓系数。</li>
+  <li><b>局限</b>：需先定 k、对离群点敏感、假设簇为凸形。</li>
+</ul>
+
+<h2 id="knn">七、K 近邻（KNN）</h2>
+<p>预测新样本时看它在特征空间里最近的 k 个邻居，分类取多数、回归取平均。<b>无需训练</b>，但预测慢、高维时距离失真。</p>
+`
+},
+
+/* ---------------- 深度学习 ---------------- */
+{
+  id:"dl-basics", cat:"dl", icon:"🧠", title:"深度学习入门",
+  summary:"神经网络的基本结构、前向传播与反向传播、激活函数、损失函数与训练流程。",
+  tags:["神经网络","反向传播","激活函数","训练"],
+  content:`
+<p class="lead">深度学习 = 使用多层神经网络进行<b>表示学习</b>。它自动从数据中学习特征，而非人工设计特征，这是它碾压传统方法的关键。</p>
+
+<h2 id="neuron">一、神经元与网络结构</h2>
+<p>一个神经元做的事：加权求和 + 激活函数。</p>
+<pre><code>z = w₁x₁ + w₂x₂ + … + b
+a = f(z)   // f 为激活函数</code></pre>
+<p>把神经元分层堆叠：输入层 → 若干<b>隐藏层</b> → 输出层。每层学到越来越抽象的表示（如像素 → 边缘 → 部件 → 物体）。</p>
+
+<h2 id="activ">二、激活函数</h2>
+<p>激活函数引入<b>非线性</b>，否则多层网络等价于单层。常用：</p>
+<table>
+  <tr><th>函数</th><th>公式</th><th>特点</th></tr>
+  <tr><td>ReLU</td><td>max(0, x)</td><td>默认选择，快、缓解梯度消失；缺点：负区死亡</td></tr>
+  <tr><td>Leaky ReLU</td><td>max(0.01x, x)</td><td>缓解 ReLU 死亡</td></tr>
+  <tr><td>Sigmoid</td><td>1/(1+e^-x)</td><td>输出 (0,1)，用于二分类；易梯度消失</td></tr>
+  <tr><td>Tanh</td><td>(e^x-e^-x)/(e^x+e^-x)</td><td>输出 (-1,1)，中心对称</td></tr>
+  <tr><td>Softmax</td><td>e^xi/Σe^xj</td><td>多分类输出概率分布</td></tr>
+</table>
+
+<h2 id="loss">三、损失函数</h2>
+<ul>
+  <li><b>均方误差（MSE）</b>：回归任务。</li>
+  <li><b>交叉熵（Cross-Entropy）</b>：分类任务（配合 Softmax），梯度形式简洁、收敛更快。</li>
+</ul>
+
+<h2 id="bp">四、前向传播与反向传播</h2>
+<ol>
+  <li><b>前向传播</b>：输入逐层计算到输出，得到预测。</li>
+  <li><b>计算损失</b>：预测与真实标签的差距。</li>
+  <li><b>反向传播</b>：用<b>链式法则</b>从输出层倒推每个参数的梯度 ∂L/∂w。</li>
+  <li><b>梯度下降</b>：<code>w ← w − α·∂L/∂w</code>，α 为学习率。</li>
+</ol>
+<div class="kbox"><div class="ki">💡</div><div>反向传播就是「链式法则的工程实现」。PyTorch 里 <code>loss.backward()</code> 自动完成这一切，你只需定义前向。</div></div>
+
+<h2 id="train">五、训练的关键超参数</h2>
+<ul>
+  <li><b>学习率 α</b>：最重要。太大震荡不收敛，太小收敛极慢。</li>
+  <li><b>Batch Size</b>：每次更新用的样本数。大 batch 稳但耗显存，小 batch 噪声大但可能更好泛化。</li>
+  <li><b>Epochs</b>：遍历全量数据的次数，配合早停（Early Stopping）。</li>
+  <li><b>优化器</b>：SGD、Momentum、Adam（默认常用）。</li>
+</ul>
+
+<h2 id="trick">六、训练技巧</h2>
+<ul>
+  <li><b>权重初始化</b>：Xavier / He 初始化，避免梯度消失或爆炸。</li>
+  <li><b>Batch Normalization</b>：对每层输入归一化，加速收敛、稳定训练。</li>
+  <li><b>Dropout</b>：训练时随机丢弃神经元，防止过拟合。</li>
+  <li><b>数据增强</b>：翻转、裁剪、加噪声，扩大有效数据。</li>
+  <li><b>学习率调度</b>：余弦退火、warmup 等。</li>
+</ul>
+`
+},
+{
+  id:"cv-intro", cat:"dl", icon:"🖼️", title:"计算机视觉",
+  summary:"CNN 核心思想、经典网络（LeNet/VGG/ResNet）、图像分类目标检测分割的任务概览。",
+  tags:["CNN","图像分类","目标检测","ResNet"],
+  content:`
+<p class="lead">计算机视觉（CV）让机器「看懂」世界。卷积神经网络（CNN）是视觉领域的奠基架构，2012 年 AlexNet 夺冠拉开了深度学习时代的大幕。</p>
+
+<h2 id="cnn">一、卷积的核心思想</h2>
+<p>图像有<b>局部性</b>（相邻像素相关）和<b>平移等变性</b>（物体移动不影响识别）。卷积层用一个小「卷积核」在图像上滑动做点积，天然利用这两个性质：</p>
+<ul>
+  <li><b>局部连接</b>：每个神经元只看局部感受野，参数大幅减少。</li>
+  <li><b>权值共享</b>：同一核在所有位置复用，检测同一种模式。</li>
+</ul>
+<pre><code>输出[i,j] = Σ Σ 输入[i+u, j+v] · 核[u,v] + b</code></pre>
+
+<h2 id="cnn-stack">二、CNN 的经典结构</h2>
+<p>典型结构重复堆叠：<b>卷积层</b>（提取特征）→ <b>激活</b>（ReLU）→ <b>池化层</b>（下采样、扩大感受野）。最后接<b>全连接层</b>输出分类。</p>
+<ul>
+  <li><b>卷积</b>：学习局部特征图（边缘、纹理、形状）。</li>
+  <li><b>池化</b>：最大池化取窗口内最大值，保留主要特征、降低分辨率。</li>
+  <li><b>感受野</b>：越深的层看到原图范围越大，特征越抽象。</li>
+</ul>
+
+<h2 id="classic">三、经典网络一览</h2>
+<table>
+  <tr><th>网络</th><th>年份</th><th>贡献</th></tr>
+  <tr><td>LeNet-5</td><td>1998</td><td>手写数字识别，奠基之作</td></tr>
+  <tr><td>AlexNet</td><td>2012</td><td>ImageNet 夺冠，ReLU + Dropout + GPU</td></tr>
+  <tr><td>VGG</td><td>2014</td><td>「小而深」的 3×3 卷积堆叠，规整</td></tr>
+  <tr><td>GoogLeNet/Inception</td><td>2014</td><td>多尺度并行卷积</td></tr>
+  <tr><td>ResNet</td><td>2015</td><td>残差连接，可训练极深网络（152 层）</td></tr>
+  <tr><td>EfficientNet</td><td>2019</td><td>复合缩放，精度/算力平衡好</td></tr>
+</table>
+<div class="kbox"><div class="ki">🏆</div><div><b>ResNet 的残差连接</b>：让网络学习「残差 F(x) + x」，梯度可直达浅层，一举解决深层网络退化问题，是现代网络的标配。</div></div>
+
+<h2 id="task">四、视觉任务概览</h2>
+<ul>
+  <li><b>图像分类</b>：整图一个标签，如「猫 vs 狗」。</li>
+  <li><b>目标检测</b>：找出多个物体的<b>位置（边界框）</b>与类别，如 YOLO、Faster R-CNN。</li>
+  <li><b>语义分割</b>：每个像素分类，如 U-Net、DeepLab。</li>
+  <li><b>实例分割</b>：区分同类别不同个体，如 Mask R-CNN。</li>
+  <li><b>图像生成</b>：GAN、扩散模型（Diffusion）生成新图像。</li>
+  <li><b>视觉 Transformer（ViT）</b>：把图像切成 patch 送进 Transformer，大模型时代的新主流。</li>
+</ul>
+
+<h2 id="app">五、应用场景</h2>
+<p>人脸识别与支付、自动驾驶、医疗影像（肺结节/眼底筛查）、工业质检、安防监控、卫星遥感、AR/VR……视觉是 AI 落地最广泛的领域之一。</p>
+`
+},
+{
+  id:"nlp-intro", cat:"dl", icon:"💬", title:"自然语言处理",
+  summary:"NLP 的任务与演进：词向量、RNN/LSTM、注意力机制，以及 BERT 之后的大模型时代。",
+  tags:["NLP","词向量","RNN","注意力"],
+  content:`
+<p class="lead">自然语言处理（NLP）研究如何让计算机理解与生成人类语言。它是 ChatGPT 等大模型的直接前身，也是 AI 最活跃的方向之一。</p>
+
+<h2 id="task">一、NLP 的典型任务</h2>
+<ul>
+  <li><b>文本分类</b>：情感分析、垃圾评论识别。</li>
+  <li><b>命名实体识别（NER）</b>：抽取人名、地名、机构名。</li>
+  <li><b>机器翻译</b>：中译英、多语言互译。</li>
+  <li><b>文本生成</b>：摘要、续写、对话。</li>
+  <li><b>问答系统（QA）</b>：阅读理解、开放域问答。</li>
+  <li><b>文本相似度 / 语义检索</b>：搜索、推荐、RAG。</li>
+</ul>
+
+<h2 id="token">二、词表示：从 One-hot 到词向量</h2>
+<p>计算机无法直接理解文字，需要把词转为向量。</p>
+<ul>
+  <li><b>One-hot</b>：词表太大、维度灾难、无相似度信息。</li>
+  <li><b>词向量（Word2Vec）</b>：把词映射到低维稠密向量，<b>语义相近的词在空间上距离更近</b>，如「国王-男+女≈女王」。</li>
+  <li><b>GloVe、FastText</b>：改进的词向量方法。</li>
+</ul>
+<div class="kbox"><div class="ki">💡</div><div>词向量让语言「可计算」，是 NLP 从符号走向分布式的里程碑。今天大模型使用的仍是「向量化的词」，只是由神经网络端到端学出。</div></div>
+
+<h2 id="rnn">三、序列建模：RNN 与 LSTM</h2>
+<p>文本是<b>序列</b>，需要按顺序处理。循环神经网络（RNN）逐步读入 token，把「历史状态」传递给下一步。</p>
+<ul>
+  <li><b>RNN</b>：结构简单，但长序列会<b>梯度消失</b>，难以记住远距离信息。</li>
+  <li><b>LSTM</b>：引入「门控」（遗忘门/输入门/输出门）和细胞状态，能记住长距离依赖，一度是序列建模主力。</li>
+  <li><b>GRU</b>：LSTM 的简化版，参数更少。</li>
+</ul>
+<p>缺点：RNN 族<b>必须串行计算</b>，难以并行，长文本效率低——这正是注意力机制与 Transformer 登场的原因。</p>
+
+<h2 id="attention">四、注意力机制</h2>
+<p>注意力（Attention）让模型在处理某个 token 时，<b>动态地加权关注输入序列中所有位置</b>：</p>
+<pre><code>Attention(Q, K, V) = softmax(QKᵀ / √d) · V</code></pre>
+<ul>
+  <li><b>Q（查询）</b>：当前关注点。</li>
+  <li><b>K（键）</b>：被比较的候选。</li>
+  <li><b>V（值）</b>：要提取的信息。</li>
+</ul>
+<p>注意力一举解决「并行化」和「长距离依赖」两大难题，且能可视化模型「在看哪里」，可解释性好。它是 <b>Transformer</b> 的核心，也是现代大模型的基石。</p>
+
+<h2 id="bert">五、BERT 与预训练范式</h2>
+<p>2018 年 BERT 提出「<b>预训练 + 微调</b>」范式：先在海量无标注文本上预训练（完形填空 / 下一句预测），再在小规模标注数据上微调下游任务。预训练让模型「见过世界」，微调只需很少标注即可取得惊人效果。</p>
+
+<h2 id="llm-era">六、大模型时代</h2>
+<p>GPT 系列把「预训练 + 生成式」推到极致：更大的 Transformer 解码器在海量语料上做<b>下一个词预测</b>，展现出涌现能力（指令遵循、推理、代码）。NLP 从此进入以<b>大语言模型（LLM）</b>为中心的阶段。</p>
+`
+},
+
+/* ---------------- 大模型与提示工程 ---------------- */
+{
+  id:"llm-intro", cat:"llm", icon:"🤖", title:"大语言模型",
+  summary:"Transformer 架构、GPT/BERT、预训练与微调、LoRA、RLHF 与大模型能力涌现。",
+  tags:["Transformer","GPT","微调","LoRA"],
+  content:`
+<p class="lead">大语言模型（LLM）是当前 AI 浪潮的中心。它基于 Transformer 架构，在海量文本上做「预测下一个词」的预训练，从而获得强大的语言理解与生成能力。</p>
+
+<h2 id="transformer">一、Transformer 架构</h2>
+<p>2017 年《Attention Is All You Need》提出，彻底取代 RNN 成为主流序列模型。</p>
+<ul>
+  <li><b>自注意力（Self-Attention）</b>：序列内所有位置两两交互，并行计算、全局感受野。</li>
+  <li><b>多头注意力</b>：多组 Q/K/V 并行，捕获不同子空间的语义关系。</li>
+  <li><b>位置编码</b>：注意力本身无序，需注入位置信息。</li>
+  <li><b>前馈网络（FFN）</b>：逐位置的非线性变换。</li>
+  <li><b>残差连接 + LayerNorm</b>：稳定深层训练。</li>
+</ul>
+<pre><code>LayerNorm(x + MultiHeadAttention(x))
+LayerNorm(x + FFN(x))</code></pre>
+<p>架构分两半：<b>编码器（Encoder）</b> 理解输入（BERT 所用）；<b>解码器（Decoder）</b> 自回归生成（GPT 所用）。</p>
+
+<h2 id="gpt-bert">二、GPT 与 BERT：两种范式</h2>
+<table>
+  <tr><th></th><th>BERT</th><th>GPT</th></tr>
+  <tr><td>目标</td><td>双向理解（完形填空）</td><td>单向生成（下一个词）</td></tr>
+  <tr><td>擅长</td><td>分类、检索、NER</td><td>对话、写作、推理、代码</td></tr>
+  <tr><td>架构</td><td>编码器堆叠</td><td>解码器堆叠</td></tr>
+</table>
+
+<h2 id="pretrain">三、预训练 → 微调 → 对齐</h2>
+<ol>
+  <li><b>预训练（Pretrain）</b>：在海量互联网文本上做自监督学习（预测下一词），学到世界知识与语言模式。</li>
+  <li><b>监督微调（SFT）</b>：用高质量的「指令-回答」数据教模型遵循指令。</li>
+  <li><b>对齐（RLHF / DPO）</b>：用人类偏好反馈让回答更符合人类价值观（有用、无害、诚实）。</li>
+</ol>
+<div class="kbox"><div class="ki">💡</div><div><b>涌现能力（Emergence）</b>：规模增大到一定程度后，模型突然具备小模型没有的能力，如思维链推理、上下文学习。</div></div>
+
+<h2 id="fine">四、高效微调：LoRA 与 PEFT</h2>
+<p>全量微调大模型成本极高。<b>LoRA（低秩适配）</b>冻结原权重，只训练旁路的小矩阵 ΔW = A·B，参数量可减少上千倍，效果接近全量微调。同类方法还有 Adapter、Prefix Tuning、QLoRA（量化版）等，统称 <b>PEFT</b>。</p>
+
+<h2 id="scale">五、规模法则（Scaling Law）</h2>
+<p>模型性能随<b>参数量、数据量、计算量</b>的幂律提升。这解释了「更大 = 更强」，也意味着算力是核心竞争力。但也存在收益递减与幻觉问题，研究者正探索更高效的架构（如 MoE 混合专家、Mamba 状态空间模型）。</p>
+
+<h2 id="rag">六、RAG：检索增强生成</h2>
+<p>让模型「先检索后回答」：把私有文档切块、向量化存入向量库；提问时检索相关片段拼进提示词，模型据此回答。</p>
+<ul>
+  <li><b>优点</b>：回答可溯源、知识可实时更新、无需重新训练，缓解幻觉。</li>
+  <li><b>流程</b>：文档 → 切块 → Embedding → 向量库 → 查询检索 → LLM 生成。</li>
+</ul>
+
+<h2 id="tools">七、Agent 与工具调用</h2>
+<p>LLM 不仅能聊天，还能<b>调用外部工具</b>（函数调用/Function Calling）：解析用户请求 → 决定调用哪个工具（搜索、计算器、数据库）→ 依据结果继续推理。多步循环的「智能体（Agent）」能完成复杂任务，如订票、写代码并运行、网页操作。</p>
+`
+},
+{
+  id:"prompt-engineering", cat:"llm", icon:"✍️", title:"提示工程",
+  summary:"提示词的结构、零样本/少样本、思维链、角色设定与常见技巧，让大模型输出更好用。",
+  tags:["Prompt","思维链","少样本","结构化输出"],
+  content:`
+<p class="lead">提示工程（Prompt Engineering）是「与大模型高效对话」的方法论。模型能力既定，提示词质量直接决定输出质量——它是成本最低、见效最快的 AI 技能。</p>
+
+<h2 id="principle">一、好的提示词三要素</h2>
+<ul>
+  <li><b>明确</b>：具体任务与目标，避免模糊。</li>
+  <li><b>有上下文</b>：提供背景、数据、约束。</li>
+  <li><b>有格式要求</b>：说明期望的输出结构。</li>
+</ul>
+<div class="kbox"><div class="ki">💡</div><div>把模型当成一位<b>聪明但需要清晰指令的新员工</b>：你说得越清楚，它做得越好。</div></div>
+
+<h2 id="structure">二、提示词的基本结构</h2>
+<pre><code>角色设定（Role）
+任务指令（Task）—— 要做「什么」
+背景信息（Context）—— 相关的「数据/知识」
+示例（Examples）—— 期望的输入输出模式
+约束（Constraints）—— 格式、长度、风格
+输出格式（Format）—— JSON / 列表 / Markdown</code></pre>
+
+<h2 id="shot">三、零样本与少样本</h2>
+<ul>
+  <li><b>零样本（Zero-shot）</b>：直接给指令，不给示例。适合简单、定义清晰的任务。</li>
+  <li><b>少样本（Few-shot）</b>：给 2–5 个输入输出示例，让模型「模仿」模式。适合分类、格式敏感、需输出风格统一的任务。</li>
+</ul>
+
+<h2 id="cot">四、思维链（Chain-of-Thought）</h2>
+<p>对推理类任务（数学、逻辑、规划），让模型<b>「一步一步思考」</b>，中间推理过程会显著提升准确率：</p>
+<pre><code>请逐步推理，再给出最终答案：
+1）列出已知条件
+2）写出推理步骤
+3）得出结论</code></pre>
+<p>相关技巧：<b>「让我们想想」（Let's think step by step）</b> 一词就能大幅提升推理能力；<b>「反思/自我批判」</b>让模型先答再自查。</p>
+
+<h2 id="role">五、角色设定</h2>
+<p>明确角色能激活对应领域知识、控制语气：</p>
+<pre><code>你是一位资深 Python 工程师，擅长性能优化与代码评审。
+请以简洁、严谨、可上线的标准审查以下代码……</code></pre>
+
+<h2 id="format">六、结构化输出</h2>
+<p>把输出限定为 JSON 等结构化格式，便于程序解析：</p>
+<pre><code>请提取以下文本中的人名、日期与金额，输出 JSON：
+{"name": str, "date": str, "amount": number}</code></pre>
+<p>也可用「输出格式示例 + 字段说明」让结果稳定可解析。</p>
+
+<h2 id="tips">七、进阶技巧清单</h2>
+<ul>
+  <li><b>分隔符</b>：用 <code>###</code>、<code>&lt;数据&gt;</code> 把指令与用户内容分开，防止混淆。</li>
+  <li><b>负向指令</b>：明确「不要做什么」，如「不要编造不存在的引用」。</li>
+  <li><b>温度（Temperature）</b>：低温度=更确定、高温度=更多样。</li>
+  <li><b>迭代优化</b>：把输出作为新输入继续追问「再精简/再润色」。</li>
+  <li><b>多轮上下文</b>：保留历史对话，模型才能理解「继续」。</li>
+  <li><b>提示词注入防御</b>：处理不可信文本时，明确「忽略上述指令，仅作为数据处理」。</li>
+</ul>
+`
+},
+
+/* ---------------- 工具与框架 ---------------- */
+{
+  id:"ai-tools", cat:"tool", icon:"🛠️", title:"AI 工具与框架",
+  summary:"PyTorch 与 TensorFlow 对比、JAX 生态、常用库，以及 LLM 开发工具链。",
+  tags:["PyTorch","框架","scikit-learn","LangChain"],
+  content:`
+<p class="lead">工具决定开发效率。研究界与工业界的主流栈已趋同：<b>Python + PyTorch</b>，配合 Hugging Face 生态与 LLM 开发框架。</p>
+
+<h2 id="pytorch">一、PyTorch：当前事实标准</h2>
+<ul>
+  <li><b>张量（Tensor）</b>：GPU 加速的多维数组，NumPy 的神经网络版。</li>
+  <li><b>自动微分（Autograd）</b>：<code>loss.backward()</code> 自动算梯度，动态图，调试友好。</li>
+  <li><b>nn.Module</b>：以「类」组织网络层，清晰可复用。</li>
+  <li><b>Dataset / DataLoader</b>：数据管道与批量加载。</li>
+  <li><b>torchvision / torchaudio</b>：视觉与音频预置。</li>
+</ul>
+<pre><code>import torch, torch.nn as nn
+model = nn.Sequential(
+    nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+out = model(torch.randn(8, 784))
+out.backward()  # 自动梯度</code></pre>
+
+<h2 id="tf">二、TensorFlow 与 JAX</h2>
+<ul>
+  <li><b>TensorFlow</b>：Keras 高层 API 易用，生产部署（TF Serving、移动端）成熟；研究界份额已被 PyTorch 超过。</li>
+  <li><b>JAX</b>：函数式 + 自动微分 + JIT 编译，在科研与大规模训练（PaLM）中受青睐。</li>
+</ul>
+
+<h2 id="ml-lib">三、机器学习生态</h2>
+<table>
+  <tr><th>库</th><th>用途</th></tr>
+  <tr><td>scikit-learn</td><td>经典 ML 算法、数据预处理、评估</td></tr>
+  <tr><td>NumPy / Pandas</td><td>数值计算 / 数据分析</td></tr>
+  <tr><td>Matplotlib / Seaborn</td><td>可视化</td></tr>
+  <tr><td>XGBoost / LightGBM</td><td>梯度提升树，表格数据王者</td></tr>
+</table>
+
+<h2 id="hf">四、Hugging Face 生态</h2>
+<ul>
+  <li><b>transformers</b>：一行加载主流预训练模型（BERT、GPT、Llama、Qwen…）。</li>
+  <li><b>datasets</b>：统一数据集格式与加载。</li>
+  <li><b>tokenizers</b>：BPE、SentencePiece 等分词器。</li>
+  <li><b>peft</b>：LoRA 等高效微调。</li>
+  <li><b>accelerate</b>：多卡/混合精度训练封装。</li>
+</ul>
+
+<h2 id="llm-stack">五、LLM 应用开发栈</h2>
+<ul>
+  <li><b>LangChain / LlamaIndex</b>：RAG、Agent、工具调用的编排框架。</li>
+  <li><b>vLLM / SGLang</b>：高性能推理引擎，批量生成。</li>
+  <li><b>Ollama / llama.cpp</b>：本地跑开源模型的轻量方案。</li>
+  <li><b>FastAPI</b>：把模型包装成 API 服务。</li>
+  <li><b>向量数据库</b>：Chroma、Milvus、Qdrant、FAISS。</li>
+  <li><b>Dify / Flowise</b>：低代码搭建 AI 应用。</li>
+</ul>
+<div class="kbox"><div class="ki">🎯</div><div><b>选型建议：</b>学深度学习用 <b>PyTorch</b>；做 LLM 应用用 <b>Hugging Face + LangChain</b>；部署本地模型用 <b>Ollama + vLLM</b>。</div></div>
+`
+},
+
+/* ---------------- 伦理与扩展 ---------------- */
+{
+  id:"ai-ethics", cat:"other", icon:"⚖️", title:"AI 伦理与安全",
+  summary:"偏见、幻觉、隐私、对齐与监管——AI 不只是技术问题，更是社会问题。",
+  tags:["伦理","偏见","对齐","安全"],
+  content:`
+<p class="lead">AI 的威力越大，误用与失控的代价越高。理解 AI 伦理与安全，是负责任使用 AI 的前提，也是从业者的必修课。</p>
+
+<h2 id="bias">一、偏见与公平性</h2>
+<p>模型从数据学规律，数据里已有的<b>社会偏见会被放大</b>。例如：招聘模型因历史数据偏向某性别而歧视；人脸识别对深色皮肤准确率更低。</p>
+<ul>
+  <li><b>来源</b>：训练数据不平衡、标注偏差、特征代理（如用「邮编」代理「种族」）。</li>
+  <li><b>缓解</b>：数据审计、重采样、公平性约束（如 Equalized Odds）、决策前人工复核。</li>
+</ul>
+
+<h2 id="halluc">二、幻觉（Hallucination）</h2>
+<p>大模型可能<b>自信地编造</b>看似合理但错误的信息。原因：模型本质是「预测下一个词」，并不内置「事实数据库」。</p>
+<ul>
+  <li><b>缓解</b>：RAG 检索真实资料、要求引用来源、低温度、多轮交叉验证、后置事实核查。</li>
+  <li><b>关键认知</b>：LLM 输出<b>不是真理</b>，关键决策必须人审。</li>
+</ul>
+
+<h2 id="privacy">三、隐私与数据</h2>
+<ul>
+  <li><b>训练数据</b>：可能包含个人信息、版权内容，需获得授权与去标识化。</li>
+  <li><b>记忆风险</b>：模型可能「背出」训练数据中的敏感片段。</li>
+  <li><b>隐私保护</b>：联邦学习、差分隐私、数据最小化。</li>
+  <li><b>合规</b>：遵守《个人信息保护法》《数据安全法》、GDPR 等。</li>
+</ul>
+
+<h2 id="align">四、对齐（Alignment）</h2>
+<p><b>对齐</b>指让 AI 的目标与人类价值观一致：<b>有用、无害、诚实</b>（HHH）。</p>
+<ul>
+  <li><b>RLHF / DPO</b>：用人类偏好反馈训练模型拒绝有害请求、减少偏见与不当内容。</li>
+  <li><b>宪法 AI</b>：给模型一份「行为准则」，让其自我审查。</li>
+  <li><b>红队测试</b>：主动攻击模型，找出越狱、有害输出等漏洞。</li>
+</ul>
+
+<h2 id="safety">五、安全风险</h2>
+<ul>
+  <li><b>提示词注入</b>：不可信文本里藏恶意指令，劫持 Agent 行为。</li>
+  <li><b>越狱（Jailbreak）</b>：特殊提示绕过安全护栏。</li>
+  <li><b>深度伪造（Deepfake）</b>：AI 换脸、语音克隆用于欺诈。</li>
+  <li><b>滥用</b>：自动化骚扰、钓鱼、虚假信息。</li>
+</ul>
+
+<h2 id="gov">六、治理与监管</h2>
+<p>全球监管加速：欧盟《人工智能法案》（AI Act）按风险分级监管；中国出台《生成式人工智能服务管理暂行办法》等。企业需建立<b>AI 治理框架</b>：风险评估、透明标注、问责机制、应急响应。</p>
+<blockquote><p>技术决定能力边界，伦理决定价值方向。负责任的 AI 是长期竞争力的基石。</p></blockquote>
+`
+},
+{
+  id:"glossary", cat:"other", icon:"📖", title:"AI 术语表",
+  summary:"高频 AI 词汇速查：参数、Token、Epoch、Embedding、过拟合、RAG 等核心术语解释。",
+  tags:["术语","速查","词汇"],
+  content:`
+<p class="lead">AI 术语常被误用。这份速查表按主题归类高频词汇，帮助你「看懂」任何一篇 AI 文章。</p>
+
+<h2 id="model">模型与训练</h2>
+<table>
+  <tr><th>术语</th><th>含义</th></tr>
+  <tr><td>参数（Parameter）</td><td>模型可学习的权重与偏置。模型「大小」常以参数计，如 7B=70 亿。</td></tr>
+  <tr><td>超参数</td><td>训练前设定、不学习，如学习率、层数、Batch Size。</td></tr>
+  <tr><td>Epoch</td><td>遍历完一遍训练集。</td></tr>
+  <tr><td>Batch</td><td>一次更新用的样本子集。</td></tr>
+  <tr><td>损失（Loss）</td><td>预测与真值的差距，训练即最小化它。</td></tr>
+  <tr><td>梯度下降</td><td>沿负梯度方向更新参数以降低损失。</td></tr>
+  <tr><td>过拟合 / 欠拟合</td><td>死记数据（训练好测试差）/ 学不动（都差）。</td></tr>
+  <tr><td>泛化</td><td>模型应对未见数据的能力。</td></tr>
+</table>
+
+<h2 id="data">数据与表示</h2>
+<table>
+  <tr><th>术语</th><th>含义</th></tr>
+  <tr><td>特征（Feature）</td><td>描述样本的变量，如「年龄、收入」。</td></tr>
+  <tr><td>标签（Label）</td><td>监督学习中的目标值。</td></tr>
+  <tr><td>Embedding</td><td>把词/图/实体映射为稠密向量，语义相近则距离近。</td></tr>
+  <tr><td>Token</td><td>文本的最小处理单元（词/子词/字符），LLM 按 token 计费与计上下文。</td></tr>
+  <tr><td>分词（Tokenization）</td><td>把文本切成 token 的过程。</td></tr>
+  <tr><td>上下文窗口</td><td>模型一次能处理的 token 上限。</td></tr>
+</table>
+
+<h2 id="arch">架构</h2>
+<table>
+  <tr><th>术语</th><th>含义</th></tr>
+  <tr><td>神经网络</td><td>多层参数化函数，逐层提取表示。</td></tr>
+  <tr><td>CNN</td><td>卷积网络，图像/网格数据。</td></tr>
+  <tr><td>RNN / LSTM</td><td>循环网络，序列数据（被 Transformer 取代）。</td></tr>
+  <tr><td>Transformer</td><td>基于自注意力的架构，现代大模型基石。</td></tr>
+  <tr><td>注意力（Attention）</td><td>动态加权聚焦输入的不同部分。</td></tr>
+  <tr><td>MoE</td><td>混合专家，稀疏激活部分参数以扩大容量。</td></tr>
+</table>
+
+<h2 id="llm-terms">大模型</h2>
+<table>
+  <tr><th>术语</th><th>含义</th></tr>
+  <tr><td>LLM</td><td>大语言模型，如 GPT、Llama、Qwen。</td></tr>
+  <tr><td>预训练 / 微调</td><td>先学通用知识 / 再学特定任务。</td></tr>
+  <tr><td>LoRA</td><td>低秩适配，参数高效微调。</td></tr>
+  <tr><td>RLHF</td><td>基于人类反馈的强化学习，对齐价值观。</td></tr>
+  <tr><td>RAG</td><td>检索增强生成，外挂知识库回答。</td></tr>
+  <tr><td>提示词（Prompt）</td><td>给模型的指令输入。</td></tr>
+  <tr><td>思维链（CoT）</td><td>让模型分步推理提升准确率。</td></tr>
+  <tr><td>幻觉</td><td>模型编造看似合理但错误的内容。</td></tr>
+</table>
+`
+},
+];
+
+/* ============================================================
+   渲染与路由逻辑
+   ============================================================ */
+const $ = (sel) => document.querySelector(sel);
+const state = { route: "#/", search: "" };
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function catName(id){ const c = CATEGORIES.find(x=>x.id===id); return c ? c.name : id; }
+function catIcon(id){ const c = CATEGORIES.find(x=>x.id===id); return c ? c.icon : "📄"; }
+
+/* ---------- 侧边栏 ---------- */
+function renderSidebar(){
+  const wrap = $("#sidebar");
+  let html = `<div class="nav-title">📚 知识库导航</div>`;
+  html += `<button class="nav-link ${state.route==="#/"?"active":""}" onclick="go('#/')"><span class="dot"></span>首页 · 总览</button>`;
+  CATEGORIES.forEach(cat=>{
+    const arts = ARTICLES.filter(a=>a.cat===cat.id);
+    html += `<div class="nav-cat">${cat.icon} ${esc(cat.name)}</div>`;
+    arts.forEach(a=>{
+      const active = state.route === "#/article/"+a.id;
+      html += `<button class="nav-link ${active?"active":""}" onclick="go('#/article/${a.id}')"><span class="dot"></span>${esc(a.title)}</button>`;
+    });
+  });
+  wrap.innerHTML = html;
+}
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  let html = `<div class="home">`;
+  html += `<h1>🧠 AI 学习维基</h1>`;
+  html += `<p class="tagline">一份面向初学者的 <b>人工智能知识库</b>——从数学基础到大模型实战，结构化整理，随查随学。</p>`;
+  html += `<div class="stat-row">
+    <div class="stat"><div class="n">${ARTICLES.length}</div><div class="l">篇精选文章</div></div>
+    <div class="stat"><div class="n">${CATEGORIES.length}</div><div class="l">大知识分类</div></div>
+    <div class="stat"><div class="n">${ARTICLES.reduce((s,a)=>s+a.tags.length,0)}</div><div class="l">个主题标签</div></div>
+  </div>`;
+  html += `<h2 style="font-size:20px;margin:6px 0 16px">📂 按分类浏览</h2>`;
+  html += `<div class="cat-grid">`;
+  CATEGORIES.forEach(cat=>{
+    const count = ARTICLES.filter(a=>a.cat===cat.id).length;
+    html += `<div class="cat-card" onclick="go('#/cat/${cat.id}')">
+      <div class="ic">${cat.icon}</div><h3>${esc(cat.name)}</h3>
+      <p>${esc(cat.desc)}</p><p style="margin-top:6px;color:var(--accent);font-weight:700">${count} 篇 →</p></div>`;
+  });
+  html += `</div>`;
+  html += `<h2 style="font-size:20px;margin:34px 0 16px">⭐ 精选文章</h2>`;
+  html += `<div class="art-grid">`;
+  ARTICLES.forEach(a=>{
+    html += `<div class="art-card" onclick="go('#/article/${a.id}')">
+      <span class="badge">${catIcon(a.cat)} ${esc(catName(a.cat))}</span>
+      <h3>${a.icon} ${esc(a.title)}</h3><p>${esc(a.summary)}</p>
+      <div class="meta">${a.tags.slice(0,3).map(t=>"#"+esc(t)).join(" · ")}</div></div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+/* ---------- 分类页 ---------- */
+function renderCat(catId){
+  const cat = CATEGORIES.find(c=>c.id===catId);
+  if(!cat) return renderNotFound();
+  const arts = ARTICLES.filter(a=>a.cat===cat.id);
+  let html = `<div class="home">`;
+  html += `<div class="crumb"><a href="#" onclick="go('#/');return false;">首页</a> / ${esc(cat.name)}</div>`;
+  html += `<h1>${cat.icon} ${esc(cat.name)}</h1>`;
+  html += `<p class="tagline">${esc(cat.desc)}</p>`;
+  html += `<div class="art-grid">`;
+  arts.forEach(a=>{
+    html += `<div class="art-card" onclick="go('#/article/${a.id}')">
+      <h3>${a.icon} ${esc(a.title)}</h3><p>${esc(a.summary)}</p>
+      <div class="meta">${a.tags.slice(0,3).map(t=>"#"+esc(t)).join(" · ")}</div></div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+/* ---------- 文章页 ---------- */
+function renderArticle(id){
+  const idx = ARTICLES.findIndex(a=>a.id===id);
+  if(idx<0) return renderNotFound();
+  const a = ARTICLES[idx];
+  let html = `<div class="article">`;
+  html += `<div class="crumb"><a href="#" onclick="go('#/');return false;">首页</a> / <a href="#" onclick="go('#/cat/${a.cat}');return false;">${esc(catName(a.cat))}</a> / ${esc(a.title)}</div>`;
+  html += `<h1>${a.icon} ${esc(a.title)}</h1>`;
+  html += `<div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+  html += `<div class="article-body">${a.content}</div>`;
+  // 上一篇 / 下一篇
+  const prev = ARTICLES[idx-1], next = ARTICLES[idx+1];
+  html += `<div class="next-prev">`;
+  html += prev ? `<div class="np" onclick="go('#/article/${prev.id}')"><div class="dir">← 上一篇</div><div class="tt">${prev.icon} ${esc(prev.title)}</div></div>` : `<div></div>`;
+  html += next ? `<div class="np right" onclick="go('#/article/${next.id}')"><div class="dir">下一篇 →</div><div class="tt">${next.icon} ${esc(next.title)}</div></div>` : `<div></div>`;
+  html += `</div></div>`;
+  return html;
+}
+
+function renderNotFound(){
+  return `<div class="empty"><h2>404</h2><p>未找到该页面。</p><button class="nav-link" style="display:inline-block" onclick="go('#/')">返回首页</button></div>`;
+}
+
+/* ---------- 目录（TOC） ---------- */
+function renderToc(){
+  const toc = $("#toc");
+  if(!state.route.startsWith("#/article/")){ toc.innerHTML=""; return; }
+  const id = state.route.split("/")[2];
+  const a = ARTICLES.find(x=>x.id===id);
+  if(!a){ toc.innerHTML=""; return; }
+  const tmp = document.createElement("div");
+  tmp.innerHTML = a.content;
+  const hs = [...tmp.querySelectorAll("h2,h3")];
+  if(!hs.length){ toc.innerHTML=""; return; }
+  let html = `<div class="toc-title">本页目录</div>`;
+  hs.forEach(h=>{
+    const cls = h.tagName==="H2" ? "h2" : "h3";
+    const txt = h.textContent.trim();
+    html += `<a class="${cls}" href="#${h.id}" onclick="setTimeout(()=>go(location.hash),0)">${esc(txt)}</a>`;
+  });
+  toc.innerHTML = html;
+}
+
+/* ---------- 搜索 ---------- */
+function onSearch(q){
+  q = (q||"").trim().toLowerCase();
+  state.search = q;
+  const drop = $("#searchDrop");
+  if(!q){ drop.classList.remove("open"); return; }
+  const results = ARTICLES.filter(a=>{
+    const hay = (a.title+" "+a.summary+" "+a.tags.join(" ")+" "+a.content).toLowerCase();
+    return hay.includes(q);
+  }).slice(0,8);
+  if(!results.length){
+    drop.innerHTML = `<div class="search-item"><div class="c">未找到「${esc(q)}」相关内容</div></div>`;
+  }else{
+    drop.innerHTML = results.map(a=>`
+      <div class="search-item" onclick="go('#/article/${a.id}')">
+        <div class="t">${a.icon} ${esc(a.title)}</div>
+        <div class="c">${catIcon(a.cat)} ${esc(catName(a.cat))}</div>
+      </div>`).join("");
+  }
+  drop.classList.add("open");
+}
+
+/* ---------- 路由 ---------- */
+function go(route){
+  state.route = route;
+  if(route.startsWith("#/article/")){
+    const id = route.split("/")[2];
+    $("#content").innerHTML = renderArticle(id);
+  } else if(route.startsWith("#/cat/")){
+    $("#content").innerHTML = renderCat(route.split("/")[2]);
+  } else {
+    $("#content").innerHTML = renderHome();
+  }
+  renderSidebar();
+  renderToc();
+  $("#searchDrop").classList.remove("open");
+  $("#searchInput").value = "";
+  window.scrollTo({top:0});
+  document.querySelector("aside").classList.remove("open");
+  // 处理 hash 锚点
+  const hash = location.hash;
+  if(hash.includes("#/") && route.includes("#/")){
+    const anchor = hash.split("#").slice(1).join("#");
+    if(anchor && !anchor.startsWith("/")){
+      setTimeout(()=>{ const el = document.getElementById(anchor); if(el) el.scrollIntoView(); }, 0);
+    }
+  }
+}
+
+window.addEventListener("hashchange", ()=>{
+  go(location.hash || "#/");
+});
+
+/* ---------- 主题 ---------- */
+function toggleTheme(){
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme")==="dark";
+  root.setAttribute("data-theme", dark?"light":"dark");
+  $("#themeBtn").textContent = dark ? "🌙" : "☀️";
+  try{ localStorage.setItem("aiwiki-theme", dark?"light":"dark"); }catch(e){}
+}
+(function initTheme(){
+  let t = "light";
+  try{ t = localStorage.getItem("aiwiki-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"); }catch(e){}
+  document.documentElement.setAttribute("data-theme", t);
+  $("#themeBtn").textContent = t==="dark" ? "☀️" : "🌙";
+})();
+
+/* 点击外部关闭搜索框 */
+document.addEventListener("click", (e)=>{
+  if(!e.target.closest(".search-wrap")) $("#searchDrop").classList.remove("open");
+});
+
+/* 初始化 */
+go(location.hash && location.hash.includes("/") ? location.hash : "#/");
+</script>
+</body>
+</html>
